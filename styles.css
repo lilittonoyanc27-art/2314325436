@@ -1,0 +1,555 @@
+@import "tailwindcss";
+
+:root {
+  --studio-bg-deep: #030716;
+  --studio-bg-mid: #081436;
+  --studio-bg-royal: #0d2159;
+  --studio-surface: rgba(8, 19, 52, 0.86);
+  --studio-surface-strong: rgba(6, 15, 42, 0.94);
+  --studio-gold: #f5b942;
+  --studio-gold-bright: #fde08d;
+  --studio-gold-deep: #b87c14;
+  --studio-steel: #5f86d8;
+  --studio-steel-soft: rgba(114, 156, 240, 0.32);
+  --font-display: "Cinzel", "Noto Serif Armenian", Georgia, serif;
+  --font-body: "Manrope", "Noto Sans Armenian", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-body);
+  background-color: var(--studio-bg-deep);
+  color: #f1f5f9;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* =========================================================
+   WHO WANTS TO BE A MILLIONAIRE — TV STUDIO BACKDROP
+   ========================================================= */
+.studio-body {
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 35%, rgba(25, 66, 168, 0.45) 0%, rgba(7, 19, 52, 0.72) 52%, #030716 100%),
+    linear-gradient(180deg, #040a1f 0%, #071334 45%, #020512 100%);
+}
+
+.studio-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.studio-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 42%, transparent 25%, rgba(2, 5, 16, 0.78) 100%);
+}
+
+/* Sweeping studio spotlights */
+.studio-beam {
+  position: absolute;
+  top: -15%;
+  width: 24vw;
+  min-width: 220px;
+  height: 130vh;
+  transform-origin: top center;
+  opacity: 0.22;
+  filter: blur(22px);
+  will-change: transform;
+}
+
+.studio-beam-1 {
+  left: 12%;
+  background: linear-gradient(180deg, rgba(105, 165, 255, 0.65) 0%, rgba(37, 99, 235, 0.12) 60%, transparent 100%);
+  transform: rotate(-20deg);
+  animation: beamSweepLeft 14s ease-in-out infinite alternate;
+}
+
+.studio-beam-2 {
+  right: 12%;
+  background: linear-gradient(180deg, rgba(105, 165, 255, 0.65) 0%, rgba(37, 99, 235, 0.12) 60%, transparent 100%);
+  transform: rotate(20deg);
+  animation: beamSweepRight 16s ease-in-out infinite alternate;
+}
+
+.studio-beam-3 {
+  left: 34%;
+  width: 16vw;
+  opacity: 0.16;
+  background: linear-gradient(180deg, rgba(250, 204, 107, 0.55) 0%, rgba(245, 185, 66, 0.08) 55%, transparent 100%);
+  transform: rotate(-8deg);
+  animation: beamSweepCenterA 18s ease-in-out infinite alternate;
+}
+
+.studio-beam-4 {
+  right: 34%;
+  width: 16vw;
+  opacity: 0.16;
+  background: linear-gradient(180deg, rgba(250, 204, 107, 0.5) 0%, rgba(245, 185, 66, 0.06) 55%, transparent 100%);
+  transform: rotate(8deg);
+  animation: beamSweepCenterB 20s ease-in-out infinite alternate;
+}
+
+@keyframes beamSweepLeft {
+  0% { transform: rotate(-24deg) translateX(0); }
+  100% { transform: rotate(-10deg) translateX(3vw); }
+}
+
+@keyframes beamSweepRight {
+  0% { transform: rotate(24deg) translateX(0); }
+  100% { transform: rotate(10deg) translateX(-3vw); }
+}
+
+@keyframes beamSweepCenterA {
+  0% { transform: rotate(-12deg); }
+  100% { transform: rotate(4deg); }
+}
+
+@keyframes beamSweepCenterB {
+  0% { transform: rotate(12deg); }
+  100% { transform: rotate(-4deg); }
+}
+
+/* Concentric TV Arena Rings */
+.studio-rings {
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(1150px, 120vw);
+  height: min(1150px, 120vw);
+}
+
+.studio-ring {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  border-radius: 9999px;
+}
+
+.studio-ring-outer {
+  width: 100%;
+  height: 100%;
+  border: 1px solid rgba(96, 148, 255, 0.14);
+  box-shadow: inset 0 0 90px rgba(37, 99, 235, 0.08);
+}
+
+.studio-ring-mid {
+  width: 68%;
+  height: 68%;
+  border: 1px solid rgba(245, 185, 66, 0.14);
+  box-shadow: 0 0 80px rgba(30, 64, 175, 0.18), inset 0 0 60px rgba(245, 185, 66, 0.04);
+}
+
+.studio-ring-inner {
+  width: 38%;
+  height: 38%;
+  border: 1px solid rgba(147, 197, 253, 0.2);
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.18) 0%, transparent 72%);
+}
+
+.studio-floor-glow {
+  position: absolute;
+  bottom: -22vh;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120vw;
+  height: 44vh;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(245, 185, 66, 0.14) 0%, rgba(30, 64, 175, 0.16) 42%, transparent 74%);
+}
+
+/* =========================================================
+   CLASSIC MILLIONAIRE HEXAGONAL LOZENGE COMPONENTS
+   ========================================================= */
+.studio-rail-wrap {
+  position: relative;
+}
+
+.studio-rail-wrap::before,
+.studio-rail-wrap::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  height: 2px;
+  width: 28px;
+  background: linear-gradient(90deg, rgba(95, 134, 216, 0.15), rgba(245, 185, 66, 0.72));
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.studio-rail-wrap::before {
+  left: -26px;
+}
+
+.studio-rail-wrap::after {
+  right: -26px;
+  background: linear-gradient(270deg, rgba(95, 134, 216, 0.15), rgba(245, 185, 66, 0.72));
+}
+
+@media (max-width: 1024px) {
+  .studio-rail-wrap::before,
+  .studio-rail-wrap::after {
+    display: none;
+  }
+}
+
+.millionaire-panel {
+  position: relative;
+  background: linear-gradient(180deg, rgba(13, 30, 76, 0.94) 0%, rgba(6, 15, 42, 0.97) 55%, rgba(10, 24, 62, 0.95) 100%);
+  border: 1.5px solid rgba(138, 178, 255, 0.52);
+  box-shadow:
+    0 0 0 1px rgba(245, 185, 66, 0.24) inset,
+    0 18px 42px rgba(2, 6, 23, 0.65),
+    0 0 36px rgba(37, 99, 235, 0.18);
+  border-radius: 18px;
+}
+
+.millionaire-question-box {
+  position: relative;
+  background: linear-gradient(180deg, rgba(14, 34, 88, 0.96) 0%, rgba(6, 15, 44, 0.98) 52%, rgba(12, 29, 76, 0.96) 100%);
+  border: 2px solid rgba(245, 185, 66, 0.68);
+  box-shadow:
+    0 0 0 1px rgba(147, 197, 253, 0.24) inset,
+    0 20px 50px rgba(2, 6, 23, 0.72),
+    0 0 40px rgba(245, 185, 66, 0.14);
+  border-radius: 20px;
+  cursor: pointer;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.millionaire-question-box:hover {
+  border-color: #fde08d;
+  box-shadow:
+    0 0 0 1px rgba(253, 224, 141, 0.35) inset,
+    0 22px 54px rgba(2, 6, 23, 0.78),
+    0 0 46px rgba(245, 185, 66, 0.24);
+}
+
+.millionaire-question-box:focus-visible {
+  outline: 2px solid #fde08d;
+  outline-offset: 3px;
+}
+
+/* Angled Option Buttons */
+.millionaire-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 68px;
+  padding: 14px 20px;
+  text-align: left;
+  color: #f8fafc;
+  background: linear-gradient(180deg, rgba(14, 33, 84, 0.95) 0%, rgba(6, 15, 42, 0.98) 55%, rgba(11, 27, 70, 0.95) 100%);
+  border: 1.5px solid rgba(130, 172, 255, 0.55);
+  border-radius: 16px;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.06) inset,
+    0 10px 24px rgba(2, 6, 23, 0.52);
+  cursor: pointer;
+  transition:
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 160ms ease,
+    background 160ms ease,
+    opacity 180ms ease,
+    box-shadow 160ms ease;
+}
+
+.millionaire-option:hover:not(.is-locked):not(.is-correct):not(.is-wrong):not(.is-eliminated) {
+  transform: translateY(-2px);
+  border-color: var(--studio-gold);
+  background: linear-gradient(180deg, rgba(24, 52, 126, 0.96) 0%, rgba(11, 26, 70, 0.98) 55%, rgba(19, 43, 108, 0.96) 100%);
+  box-shadow:
+    0 0 0 1px rgba(245, 185, 66, 0.35) inset,
+    0 12px 28px rgba(2, 6, 23, 0.65),
+    0 0 24px rgba(245, 185, 66, 0.16);
+}
+
+.millionaire-option:focus-within {
+  outline: 2px solid #fde08d;
+  outline-offset: 2px;
+}
+
+.millionaire-option.is-locked {
+  border-color: #fbbf24;
+  background: linear-gradient(180deg, #d97706 0%, #b45309 55%, #92400e 100%);
+  color: #fffbeb;
+  box-shadow: 0 0 32px rgba(245, 158, 11, 0.48);
+}
+
+.millionaire-option.is-correct {
+  border-color: #6ee7b7;
+  background: linear-gradient(180deg, #059669 0%, #047857 55%, #065f46 100%);
+  color: #ecfdf5;
+  box-shadow: 0 0 36px rgba(16, 185, 129, 0.52);
+}
+
+.millionaire-option.is-wrong {
+  border-color: #fda4af;
+  background: linear-gradient(180deg, #be123c 0%, #9f1239 55%, #881337 100%);
+  color: #fff1f2;
+  box-shadow: 0 0 30px rgba(244, 63, 94, 0.42);
+}
+
+.millionaire-option.is-eliminated {
+  opacity: 0.22;
+  pointer-events: none;
+  border-color: rgba(100, 116, 139, 0.25);
+}
+
+.option-diamond {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--studio-gold-bright);
+}
+
+.millionaire-option.is-locked .option-diamond,
+.millionaire-option.is-correct .option-diamond,
+.millionaire-option.is-wrong .option-diamond {
+  color: #ffffff;
+}
+
+/* Gold Primary Button */
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-weight: 700;
+  color: #140d02;
+  background: linear-gradient(180deg, #fde68a 0%, #f5b942 52%, #d99116 100%);
+  border: 1px solid #fef08a;
+  box-shadow: 0 8px 24px rgba(245, 185, 66, 0.28);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), filter 150ms ease, box-shadow 150ms ease;
+}
+
+.btn-gold:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(245, 185, 66, 0.38);
+}
+
+.btn-gold:active {
+  transform: translateY(0);
+}
+
+.btn-gold:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* Secondary Studio Button */
+.btn-studio {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-weight: 600;
+  color: #e2e8f0;
+  background: rgba(15, 34, 82, 0.78);
+  border: 1px solid rgba(130, 172, 255, 0.4);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 150ms ease, border-color 150ms ease, background 150ms ease, color 150ms ease;
+}
+
+.btn-studio:hover:not(:disabled) {
+  border-color: var(--studio-gold);
+  background: rgba(24, 52, 122, 0.9);
+  color: #ffffff;
+}
+
+.btn-studio:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.btn-studio:focus-visible {
+  outline: 2px solid #fde08d;
+  outline-offset: 2px;
+}
+
+/* Lifelines */
+.lifeline-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #fde68a;
+  background: radial-gradient(ellipse at center, rgba(22, 49, 122, 0.95) 0%, rgba(7, 17, 48, 0.98) 100%);
+  border: 1.5px solid rgba(245, 185, 66, 0.65);
+  box-shadow: 0 4px 16px rgba(2, 6, 23, 0.5);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 150ms ease, border-color 150ms ease, opacity 180ms ease, box-shadow 150ms ease;
+}
+
+.lifeline-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: #fef08a;
+  box-shadow: 0 0 22px rgba(245, 185, 66, 0.32);
+}
+
+.lifeline-btn:disabled {
+  opacity: 0.32;
+  text-decoration: line-through;
+  border-color: rgba(148, 163, 184, 0.3);
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+
+/* Click-to-translate Armenian reveal */
+.translation-reveal {
+  animation: fadeSlideIn 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Gold Metallic Emblem Text */
+.gold-text {
+  background: linear-gradient(180deg, #fffbeb 0%, #fde08d 45%, #e5a324 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Prize Ladder Row */
+.ladder-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  transition: background 180ms ease, color 180ms ease;
+}
+
+.ladder-row.is-current {
+  background: linear-gradient(90deg, rgba(245, 185, 66, 0.92) 0%, rgba(217, 136, 18, 0.95) 100%);
+  color: #120b02;
+  font-weight: 800;
+  box-shadow: 0 0 18px rgba(245, 185, 66, 0.4);
+}
+
+.ladder-row.is-milestone:not(.is-current) {
+  color: #fde68a;
+  font-weight: 700;
+}
+
+/* Interactive Spanish Clickable Surface */
+.es-clickable {
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.es-clickable:hover {
+  border-color: rgba(245, 185, 66, 0.7);
+}
+
+/* Center Medallion Logo */
+.millionaire-emblem {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 35% 30%, #1d4ed8 0%, #0b1e54 56%, #040b24 100%);
+  border: 2.5px solid #f5b942;
+  box-shadow:
+    0 0 0 5px rgba(245, 185, 66, 0.16),
+    0 0 0 10px rgba(59, 130, 246, 0.14),
+    0 0 48px rgba(245, 185, 66, 0.32);
+}
+
+/* Studio Card */
+.studio-card {
+  background: linear-gradient(180deg, rgba(12, 28, 70, 0.88) 0%, rgba(6, 15, 42, 0.94) 100%);
+  border: 1px solid rgba(130, 172, 255, 0.32);
+  border-radius: 18px;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.studio-card-hover:hover {
+  transform: translateY(-3px);
+  border-color: rgba(245, 185, 66, 0.72);
+  box-shadow: 0 18px 40px rgba(2, 6, 23, 0.6), 0 0 28px rgba(245, 185, 66, 0.14);
+}
+
+/* Scrollbar refinement */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #04091b;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(95, 134, 216, 0.38);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 185, 66, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studio-beam,
+  .translation-reveal {
+    animation: none !important;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}

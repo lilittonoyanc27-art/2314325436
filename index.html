@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>¿Quién quiere ser millonario? Raz</title>
+    <meta
+      name="description"
+      content="Juego interactivo de español con traducción al armenio para Raz: tiempos del pasado, quiz de fútbol, diálogos y 30 problemas matemáticos."
+    />
+    <meta property="og:title" content="¿Quién quiere ser millonario? Raz" />
+    <meta
+      property="og:description"
+      content="Juego interactivo de español con traducción al armenio para Raz: tiempos del pasado, quiz de fútbol, diálogos y 30 problemas matemáticos."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Armenian:wght@400;500;600;700&family=Noto+Serif+Armenian:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="studio-body min-h-screen text-slate-100 antialiased selection:bg-amber-400/30 selection:text-amber-100">
+    <!-- Atmospheric TV Studio Backdrop -->
+    <div class="studio-backdrop" aria-hidden="true">
+      <div class="studio-vignette"></div>
+      <div class="studio-beam studio-beam-1"></div>
+      <div class="studio-beam studio-beam-2"></div>
+      <div class="studio-beam studio-beam-3"></div>
+      <div class="studio-beam studio-beam-4"></div>
+      <div class="studio-rings">
+        <div class="studio-ring studio-ring-outer"></div>
+        <div class="studio-ring studio-ring-mid"></div>
+        <div class="studio-ring studio-ring-inner"></div>
+      </div>
+      <div class="studio-floor-glow"></div>
+    </div>
+
+    <div id="app" class="relative z-10 min-h-screen flex flex-col"></div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
